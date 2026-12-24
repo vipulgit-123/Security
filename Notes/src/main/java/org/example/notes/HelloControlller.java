@@ -15,4 +15,9 @@ public class HelloControlller {
     public String sayHi() {
         return "Hii Vipul!";
     }
+
+    @GetMapping("/contact")
+    public String sayContact() {
+        return "Contacts!";
+    }
 }

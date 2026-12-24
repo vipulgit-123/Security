@@ -19,7 +19,11 @@ public class SecurityConfig {
     //customConfig
     @Bean
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) {
-        http.authorizeHttpRequests((requests) -> requests.anyRequest().authenticated());
+        http.authorizeHttpRequests((requests)
+                -> requests.requestMatchers("/contact").permitAll()
+                .requestMatchers("/public/**").permitAll()
+                .requestMatchers("/admin").denyAll()
+                .anyRequest().authenticated());
         http.sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS ));
         http.httpBasic(withDefaults());
