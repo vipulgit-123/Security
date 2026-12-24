@@ -10,4 +10,9 @@ public class HelloControlller {
     public String sayHello() {
         return "Hello World!";
     }
+
+    @GetMapping("/hi")
+    public String sayHi() {
+        return "Hii Vipul!";
+    }
 }
