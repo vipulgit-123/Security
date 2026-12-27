@@ -32,23 +32,4 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /*JDBC user Manager Configuration */
-    @Bean
-    public UserDetailsService userDetailsService(DataSource dataSource) {
-        JdbcUserDetailsManager manager = new JdbcUserDetailsManager(dataSource);
-
-        if(!manager.userExists("user1")) {
-            manager.createUser(
-                    User.withUsername("user1").password("{noop}password1").roles("USER").build()
-            );
-        }
-
-        if(!manager.userExists("admin1")) {
-            manager.createUser(
-                    User.withUsername("admin1").password("{noop}password1").roles("ADMIN").build()
-            );
-        }
-        return manager;
-    }
-
 }
