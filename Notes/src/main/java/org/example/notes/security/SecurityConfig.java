@@ -1,6 +1,7 @@
 package org.example.notes.security;
 
 
+import jakarta.servlet.Filter;
 import org.example.notes.models.AppRole;
 import org.example.notes.models.Role;
 import org.example.notes.models.User;
@@ -33,11 +34,14 @@ public class SecurityConfig {
 
     //customConfig
     @Bean
-    SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http, CustomLoggingFilter customLoggingFilter) {
+    SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http,
+                                                   CustomLoggingFilter customLoggingFilter,
+                                                   RequestValidationFilter requestValidationFilter) {
         http.authorizeHttpRequests((requests)
                 -> requests.anyRequest().authenticated());
         http.csrf(csrf -> csrf.disable());
         http.addFilterBefore(customLoggingFilter, UsernamePasswordAuthenticationFilter.class);
+        http.addFilterAfter(requestValidationFilter, CustomLoggingFilter.class);
         http.sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS ));
         http.httpBasic(withDefaults());
